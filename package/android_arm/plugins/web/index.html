@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-pages="@PAGES@">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>弧光 CAS 计算</title>
+  <link rel="stylesheet" href="../web/device.css">
+  <link rel="stylesheet" href="../web/screen.css">
+  <link rel="stylesheet" href="../web/math/math.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="../web/app-layout.css">
+</head>
+<body>
+  <main id="device" aria-label="弧光 CAS 计算" data-layout="joined">
+    <div id="display-shell">
+      <div id="bezel">
+        <section id="display" aria-label="显示区">
+          <header id="status"></header>
+          <div id="content"></div>
+          <nav id="softkeys" aria-label="屏幕功能键"></nav>
+          <div id="toast" role="status" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </div>
+    <section id="pad-shell"><div id="pad" aria-label="计算器按键"></div></section>
+  </main>
+  <script type="module" src="entry.js"></script>
+</body>
+</html>

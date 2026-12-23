@@ -1,0 +1,20 @@
+import {constants} from './constants.js';
+import {records} from './history.js';
+import {Shell,Registry,local} from './core.js';
+import {keypad} from './keypad.js';
+import {home} from './home.js';
+import {catalog} from './catalog.js';
+import {editing} from './input.js';
+import {cas} from './cas.js';
+import {canvasRenderer} from './plot.js';
+import {graph} from './graph.js';
+import {touch} from './compact.js';
+import {appLayout} from './app-layout.js';
+import {notation,editor} from './math/plugin.js';
+import {analysis} from './analysis.js';
+import {templates} from './templates.js';
+import {scrolling} from './scroll.js';
+import {results} from './results.js';
+
+const registry=new Registry().use(local,results,scrolling,keypad,home,notation,editor,templates,catalog,editing,cas,canvasRenderer,graph,analysis,touch,appLayout,constants,records);
+registry.optionalPages().then(()=>new Shell(registry));

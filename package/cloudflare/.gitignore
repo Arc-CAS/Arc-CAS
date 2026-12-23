@@ -1,0 +1,6 @@
+.work/
+output/
+.wrangler/
+node_modules/
+.wrangler-logs/
+__pycache__/

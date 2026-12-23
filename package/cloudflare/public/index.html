@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-pages="@PAGES@" data-build="@BUILD@" data-version="@VERSION@">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content">
+  <meta name="theme-color" content="#e2e7ef">
+  <meta name="description" content="弧光 CAS 计算 · 自然书写、符号运算与函数绘图，计算在浏览器本地完成。">
+  <title>弧光 CAS 计算</title>
+  <link rel="icon" href="/web/arc.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/web/arc-192.png">
+  <link rel="manifest" href="/app.webmanifest">
+  <style>
+    /* Paint the loading indicator even while the calculator styles arrive. */
+    #boot:not([hidden]) {
+      position:fixed; inset:0; z-index:20; display:grid; place-items:center;
+      color:#394361; font:500 14px/1.5 system-ui,"Microsoft YaHei",sans-serif;
+      background:#e2e7ef99; text-align:center; overflow:auto;
+    }
+    #stage[inert] {filter:blur(8px); pointer-events:none;}
+    #boot .ring {
+      width:clamp(52px,16vmin,96px); aspect-ratio:1; position:relative;
+      border-radius:50%; background:#e2e7ef;
+      box-shadow:-7px -7px 16px #ffffffeb,7px 8px 17px #abb6caa6;
+    }
+    #boot .ring::before, #boot .ring::after {
+      content:""; position:absolute; inset:9%; border-radius:50%;
+      box-shadow:inset 3px 3px 6px #acb6cb,inset -3px -3px 6px white;
+    }
+    #boot .ring::after {
+      inset:22%; background:#e2e7ef url(/web/arc.svg) center/59% no-repeat;
+      box-shadow:-2px -2px 4px white,2px 2px 4px #a8b1c6;
+    }
+    #boot svg {display:block; width:100%; height:100%; animation:arc-spin 1.15s linear infinite;}
+    #boot .caption {
+      position:absolute; top:calc(50% + clamp(26px,8vmin,48px) + min(5vh,18px));
+      left:0; width:100%;
+    }
+    #boot small {display:block; margin-top:5px; color:#515e79; font-size:12px;}
+    @keyframes arc-spin { to { transform:rotate(1turn); } }
+    @media (prefers-reduced-motion:reduce) { #boot svg {animation:none;} }
+  </style>
+</head>
+<body>
+  <div id="boot" role="status">
+    <div class="ring" role="progressbar" aria-label="正在加载弧光 CAS 计算">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="35" fill="none" stroke="#6555e9" stroke-width="6"
+                stroke-dasharray="86 134" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="caption">正在加载<small>JREion &amp; 青尘工作室联合开发</small></div>
+  </div>
+  <noscript><style>#boot:not([hidden]){display:none}</style>请启用 JavaScript 后打开弧光 CAS 计算。</noscript>
+  <link rel="stylesheet" href="/web/device.css">
+  <link rel="stylesheet" href="/web/screen.css">
+  <link rel="stylesheet" href="/web/math/math.css">
+  <link rel="stylesheet" href="/plugins/browser.css">
+  <link rel="stylesheet" href="/web/app-layout.css">
+  <div id="stage" inert>
+    <main id="device" aria-label="弧光 CAS 计算" data-layout="joined">
+      <div id="display-shell">
+        <div id="bezel">
+          <section id="display" aria-label="显示区">
+            <header id="status"></header>
+            <div id="content"></div>
+            <nav id="softkeys" aria-label="屏幕功能键"></nav>
+            <div id="toast" role="status" aria-live="polite" hidden></div>
+            <div id="engine" role="status" aria-live="polite" hidden></div>
+          </section>
+        </div>
+      </div>
+      <section id="pad-shell"><div id="pad" aria-label="计算器按键"></div></section>
+    </main>
+  </div>
+  <aside id="away" hidden>
+    <div><img src="/web/arc.svg" width="52" height="52" alt="">
+      <h2>计算器已在小窗中打开</h2>
+      <button id="resume" type="button">回到本页</button>
+    </div>
+  </aside>
+  <script type="module" src="/plugins/entry.js"></script>
+</body>
+</html>

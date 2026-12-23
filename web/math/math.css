@@ -1,0 +1,70 @@
+/* Font size is only changed at glyph leaves. Layout boxes all share root em. */
+.editor,.formula,.math-output {
+  font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  font-size:var(--formula-size,clamp(17px,5.15cqw,30px));
+  line-height:1;
+  color:#202842;
+}
+.editor {
+  display:block;
+  min-width:0; max-width:100%; min-height:0;
+  overflow:auto;
+  white-space:nowrap;
+  padding:.45em .5em;
+  outline:0;
+  cursor:text;
+  overscroll-behavior:contain;
+  touch-action:pan-x pan-y;
+}
+.editor > .sequence,.formula > .sequence { width:max-content; min-width:1px; }
+.math-row,.math-column,.matrix-grid,.math-row > span,.math-column > span {
+  flex-shrink:0;
+  position:relative;
+  white-space:pre;
+}
+.math-row { display:flex; align-items:flex-start; }
+.math-column { display:flex; flex-direction:column; align-items:center; }
+.letter,.placeholder { display:inline-flex; align-items:center; justify-content:center; }
+.glyph { pointer-events:none; }
+.glyph.variable { font-family:"Cambria Math","Times New Roman",serif; font-style:italic; padding-inline:.035em; }
+.scientific-atom {color:#087878;font-weight:600;padding-inline:.08em;}
+.glyph.operator { padding:0 .095em; }
+.glyph.linear { font-family:Consolas,"SFMono-Regular",monospace; }
+.glyph.differential { padding-left:.17em; padding-right:.055em; font-style:italic; }
+.hole,.sequence.active .hole {
+  display:block; outline:1px dashed #8894b6; outline-offset:-1px; border-radius:.12em;
+  background:#e9ecf655; margin-inline:.07em;
+}
+.sequence.active > .hole { outline:1.25px solid var(--violet); background:#ece9ff; }
+.caret { display:block; width:0; z-index:3; }
+.caret::after {
+  content:""; position:absolute; height:100%; top:0; left:-.75px;
+  background:var(--violet); width:2px; border-radius:1px;
+  animation:blink 1.2s steps(1) infinite;
+}
+@keyframes blink { 0%,62%,100% { opacity:1; } 63%,99% { opacity:.1; } }
+.math-item.selected { background:#d3ceff; border-radius:.115em; }
+.fraction { padding-inline:.105em; }
+.fraction > .sequence { padding-inline:.12em; }
+.fraction-rule { display:flex; width:100%; align-items:center; }
+.fraction-rule::before { content:""; width:100%; background:currentColor; height:max(1px,.06em); }
+.script { display:block; min-width:.1em; padding-inline:.035em; }
+.radical,.math-edge,.integral-sign { display:block; width:.34em; }
+.math-edge.r { transform:scaleX(-1); }
+.integral-sign { width:.74em; }
+.integral > .integral-sign { margin-inline:.08em; }
+.integral > :first-child { transform:translateX(.16em); }
+.integral > :last-child { transform:translateX(-.16em); }
+.radical { width:.79em; margin-right:-.035em; }
+.radical svg,.math-edge svg,.integral-sign svg { display:block; width:100%; height:100%; overflow:visible; }
+.radicand { padding:.13em .08em 0 .04em; box-shadow:inset 0 .064em currentColor; }
+.root-index { display:flex; align-items:flex-start; margin-right:-.24em; }
+.matrix-grid { display:grid; column-gap:.56em; justify-items:center; padding-inline:.16em; }
+.cases { align-items:flex-start; }
+.placeholder {
+  font:400 .68em/1.25 "Segoe UI","Microsoft YaHei",sans-serif;
+  color:#8792aa; letter-spacing:.01em; padding-left:.25em;
+}
+.plain-result { white-space:pre; }
+.math-output { display:flex; width:max-content; max-width:none; justify-content:flex-end; }
+.math-output math { font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math; }

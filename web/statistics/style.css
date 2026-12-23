@@ -1,0 +1,104 @@
+/* Scope page-specific styling, including the optional home tile. */
+.tile.statistics:not(.current) .art { color:#2978bf; }
+.stat-page,.stat-report {
+  display:flex; flex-direction:column; min-width:0;
+  --stat-h:clamp(26px,8.4cqw,46px);
+  --stat-radius:clamp(5px,1.8cqw,11px);
+  --stat-pad:clamp(7px,2.7cqw,18px);
+  --stat-size:clamp(12px,3.95cqw,19px);
+  --stat-cols:clamp(27px,8.5cqw,48px) repeat(2,minmax(0,1fr));
+}
+.stat-page.weighted { --stat-cols:clamp(27px,8.5cqw,48px) minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr); }
+.stat-head,.stat-row {
+  display:grid; grid-template-columns:var(--stat-cols); align-items:stretch;
+  font-variant-numeric:tabular-nums;
+}
+.stat-head {
+  padding:0 var(--stat-pad); flex:none; background:#eff1fb; color:var(--muted);
+  border-bottom:1px solid var(--divider);
+}
+.stat-column { height:var(--stat-h); font-weight:650; position:relative; border-radius:var(--stat-radius); }
+.stat-column.current { color:var(--primary); }
+.stat-column.current::after {
+  content:""; position:absolute; height:3px; width:24%; border-radius:5px; bottom:0; left:38%;
+  background:var(--violet);
+}
+.stat-index { display:grid; place-items:center; font-size:var(--small); color:var(--muted); }
+#device #content .stat-grid { flex:1; min-height:0; overscroll-behavior:contain; padding:0 var(--stat-pad); }
+.stat-row { height:var(--stat-h); border-bottom:1px solid var(--divider); }
+.stat-row:has(.current) .stat-index { color:var(--primary); font-weight:650; }
+.stat-cell {
+  position:relative; padding:0 .55em; min-width:0; text-align:right; border-left:1px solid var(--divider);
+  font-family:"Cambria Math","Segoe UI",serif; font-size:var(--stat-size);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.stat-cell.invalid { color:var(--danger); font-size:var(--small); }
+.stat-cell.current {
+  background:var(--tint); color:var(--primary); border-radius:var(--stat-radius); border-color:transparent;
+  box-shadow:inset 0 0 0 1.6px var(--violet); font-weight:600;
+}
+.stat-cell.current.invalid { color:var(--danger); box-shadow:inset 0 0 0 1.5px var(--danger); }
+#device #content .stat-page .input-panel {
+  margin:clamp(3px,1.45cqw,9px) var(--stat-pad); flex:none;
+  min-height:clamp(31px,9.4cqw,46px); border-radius:var(--stat-radius);
+}
+.stat-page:not(.editing) .input-panel { background:#eceff9; box-shadow:none; }
+.stat-page:not(.editing) .caret { visibility:hidden; }
+.stat-page:not(.editing) .math-item.selected { background:none; }
+#device #content .stat-page .editor {
+  padding-block:.3em; --formula-size:clamp(16px,4.8cqw,24px); max-height:min(25cqh,35cqw);
+}
+.stat-address {
+  color:var(--primary); font-weight:650; padding:0 .55em; border-right:1px solid #c8cee6;
+  min-height:1.65em; font-size:var(--small);
+}
+.stat-page .submit { max-height:var(--stat-h); }
+.stat-page .placeholder { font-size:var(--small); }
+.stat-model {
+  flex:none; display:flex; align-items:center; gap:5px; padding:.38em var(--stat-pad); background:#eeeefb;
+  font:italic 1.1em "Cambria Math",serif; color:var(--primary);
+}
+.stat-tip { margin-left:auto; font:var(--small) system-ui; display:flex; align-items:center; gap:3px; }
+.stat-tip .icon { width:1.2em; height:1.2em; }
+#device #content .stat-metrics { padding:.28em var(--stat-pad); flex:1; min-height:0; }
+.stat-metric {
+  display:flex; width:100%; align-items:center; gap:.35em;
+  text-align:left; border-radius:var(--stat-radius); min-height:var(--stat-h); padding:0 .45em;
+}
+.stat-metric.current { background:var(--tint); }
+.stat-mark { width:2.6em; color:var(--primary); font:italic 1.05em "Cambria Math",serif; }
+.stat-label { white-space:nowrap; font-size:var(--small); }
+.stat-value {
+  flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:right;
+  color:var(--primary); font:var(--stat-size) "Cambria Math","Segoe UI",serif;
+}
+.stat-metric .icon { color:var(--muted); height:.86em; width:.86em; }
+.stat-context { font-size:var(--small); color:var(--muted); }
+.stat-chart { display:flex; flex-direction:column; }
+.stat-canvas { flex:1; width:100%; min-height:0; }
+.stat-readout {
+  text-align:center; flex:none; padding:.32em 4px; font-variant-numeric:tabular-nums;
+  color:var(--primary); font-size:var(--small); background:var(--tint); overflow-wrap:anywhere;
+}
+@media (hover:hover) {
+  .stat-cell:not(.current):hover,.stat-column:hover,.stat-metric:not(.current):hover { background:var(--low); }
+}
+@container screen (height < 230px) {
+  .stat-page,.stat-report { --stat-h:23px; --stat-size:14px; }
+  .stat-column { font-size:12px; }
+  #device #content .stat-page .input-panel { min-height:26px; margin-block:3px; }
+  #device #content .stat-page .editor { --formula-size:16px; padding-block:.2em; }
+  .stat-page .submit { width:26px; }
+}
+@container screen (height < 165px) {
+  .stat-head { display:none; }
+  .stat-cell { padding-left:1.4em; }
+  .stat-cell::before {
+    content:attr(data-column); position:absolute; left:.4em; top:50%; transform:translateY(-50%);
+    font:600 10px system-ui; color:var(--muted);
+  }
+  .stat-cell.current::before { color:var(--primary); }
+  #device #content .stat-page .input-panel { margin-block:2px; }
+  #device #content .stat-page .editor { max-height:calc(100cqh - 94px); }
+  .stat-page .slot-label { display:none; }
+}

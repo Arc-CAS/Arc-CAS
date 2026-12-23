@@ -1,0 +1,20 @@
+/* Android supplies the persistent system bar insets. The IME overlays the
+   full-height WebView. Never size the calculator from the visual viewport. */
+html,body { margin:0; padding:0; height:100%; min-height:0; }
+body { grid-template-rows:minmax(100%,max-content); }
+#device { --width:min(97vw, max(286px, 50vh - 6px),536px); }
+#device[data-layout=screen] { --width:min(100vw,133.3333vh,900px); align-self:start; }
+#device[data-layout=screen] #display { border-radius:0 0 2.8cqw 2.8cqw; }
+#device[data-layout=split] { --width:min(96vw,max(284px,47vh - 10px),490px); }
+@media (orientation:landscape) {
+  #device[data-layout=split] { --width:min(45vw,76vh,490px); }
+}
+body:has(#device[data-layout=screen]) { align-items:start; }
+#device[data-layout=joined] .key { font-weight:600; }
+#device .editor { -webkit-touch-callout:none; }
+#device .graph-archive { margin-left:auto; padding:.55em .72em; color:var(--primary); }
+.settings-list .android-ime .item-text { line-height:1.36; }
+.settings-list .android-ime .item-value { min-width:1.6em; }
+@media (prefers-reduced-motion:reduce) {
+  * { animation:none !important; transition:none !important; }
+}

@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+node_modules/
+.playwright/
+build/
+dist/
+package/android_arm/.work/
+package/android_arm/output/
+package/apk.keystore
+.coverage
+.DS_Store
+*.log

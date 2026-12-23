@@ -1,0 +1,240 @@
+/* The app owns the available viewport. No simulator or compact keypad rules
+   change outside this layout. The web wrapper already accounts for safe areas. */
+body:has(#device[data-layout=app]) {padding:0; overflow:hidden;}
+#device[data-layout=app] {
+  width:100%; height:100vh; height:100dvh; min-width:0; min-height:0;
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto;
+  background:#f8f9fe; container:app / size;
+}
+#stage #device[data-layout=app] {width:100%; height:100%;}
+#device[data-layout=app] #pad-shell {display:none;}
+#device:not([data-layout=app]) > #app-keyboard {display:none;}
+#device[data-layout=app] #display-shell {min-height:0; height:100%;}
+#device[data-layout=app] #bezel,#device[data-layout=app] #display {
+  margin:0; padding:0; height:100%; width:100%; border-radius:0; box-shadow:none; aspect-ratio:auto;
+}
+#device[data-layout=app] #display {
+  --bar:clamp(32px,9.6cqw,48px);
+  --pad-x:clamp(10px,4cqw,26px);
+  --font:clamp(13px,3.85cqw,17px);
+  --small:clamp(11px,3.14cqw,14px);
+  --formula-size:clamp(19px,5.25cqw,25px);
+  --app-gap:clamp(5px,1.6cqw,12px);
+}
+#device[data-layout=app] #status {padding-inline:var(--pad-x);gap:var(--app-gap);}
+#device[data-layout=app] #status h1 {font-size:clamp(14px,4.1cqw,19px);}
+#device[data-layout=app] .indicators {gap:min(1.5cqw,10px);}
+#device[data-layout=app] .status-icon {width:clamp(25px,7cqw,36px);height:var(--bar);}
+#device[data-layout=app] .mode-status {padding:.55em .68em;}
+#device[data-layout=app] #softkeys {
+  padding:clamp(3px,.95cqw,5px) clamp(5px,1.75cqw,14px);gap:clamp(3px,1cqw,8px);
+}
+#device[data-layout=app] .soft {
+  font-size:clamp(11px,3.45cqw,16px);height:clamp(28px,7.9cqw,40px);border-radius:9px;
+}
+#device[data-layout=app] .home-view {justify-content:center;}
+#device[data-layout=app] .tiles {
+  width:min(100%,720px);height:min(50cqw,48cqh,215px);min-height:0;
+  gap:min(2.5cqw,16px); padding:0 var(--pad-x); margin:auto auto 0;
+}
+#device[data-layout=app] .tile {
+  gap:min(2.6cqw,12px); border-radius:clamp(10px,4cqw,24px);font-size:clamp(13px,4cqw,20px);
+}
+#device[data-layout=app] .tile.current {box-shadow:0 4px 12px #6456dc26;}
+#device[data-layout=app] .tile .art {width:min(16cqw,20cqh,92px);height:auto; margin:0;}
+#device[data-layout=app] .tile .shortcut {top:9%;left:10%;}
+#device[data-layout=app] .tiles.compact .tile-name {font-size:clamp(11px,3.6cqw,19px);}
+#device[data-layout=app] .tiles.compact:not(.multiple) .art {width:min(14cqw,19cqh,84px);height:auto;}
+#device[data-layout=app] .home-description {
+  flex:none;gap:7px;margin:min(5cqh,26px) 0 auto;font-size:var(--font);
+}
+#device[data-layout=app] .focus-dot {width:6px;height:6px;}
+#device[data-layout=app] .home-actions {
+  height:var(--bar);flex:none;padding-inline:var(--pad-x);gap:min(5cqw,25px);
+}
+#device[data-layout=app] .home-actions button {gap:6px;}
+#device[data-layout=app] .list-body,#device[data-layout=app] .message {padding:var(--app-gap) var(--pad-x);}
+#device[data-layout=app] .list-item {
+  min-height:clamp(40px,11cqw,60px);padding:10px 12px;gap:12px;border-radius:14px;
+}
+#device[data-layout=app] .template-grid {padding:var(--app-gap);gap:var(--app-gap);}
+#device[data-layout=app] .template-key {border-radius:12px;}
+#device[data-layout=app] .starter {gap:16px;padding-inline:12px;align-items:center;}
+#device[data-layout=app] .quick-tasks {width:min(100%,520px);gap:9px;}
+#device[data-layout=app] .quick-task {border-radius:12px;height:clamp(32px,10cqw,48px);}
+#device[data-layout=app] .tape {padding-inline:var(--pad-x);}
+#device[data-layout=app] .history-item {padding-block:6px;}
+#device[data-layout=app] :is(.history-source,.history-answer) {padding:5px 9px; border-radius:10px;}
+#device[data-layout=app] .history-source .formula {--formula-size:clamp(16px,4.6cqw,22px);}
+#device[data-layout=app] .input-panel {
+  margin:var(--app-gap) var(--pad-x);border-radius:14px;min-height:0;
+}
+#device[data-layout=app] .input-panel .editor {max-height:min(48cqh,55cqw);padding-block:.5em;}
+#device[data-layout=app] .submit {height:clamp(32px,10cqw,46px);width:clamp(32px,10cqw,46px);margin-right:4px;}
+#device[data-layout=app] .slot-label {border-radius:7px;}
+#device[data-layout=app] .guide-view {
+  padding:var(--app-gap) var(--pad-x);gap:var(--app-gap);justify-content:center;
+}
+#device[data-layout=app] .guide-view .editor {max-height:42cqh;border-radius:12px;}
+#device[data-layout=app] .guide-steps button {border-radius:8px;gap:4px;}
+#device[data-layout=app] .plot-editor {padding:var(--app-gap) var(--pad-x);gap:var(--app-gap);}
+#device[data-layout=app] .curve-input {gap:var(--app-gap);}
+#device[data-layout=app] .curve-input .input-panel {margin:0;}
+#device[data-layout=app] .curve-tabs {gap:var(--app-gap);}
+#device[data-layout=app] .curve-tabs button {border-radius:12px;gap:5px;}
+#device[data-layout=app] .plot-legend {padding:6px 12px;gap:min(2.6cqw,16px);}
+#device[data-layout=app] .trace-label {top:36px;left:10px;border-radius:8px;}
+#device[data-layout=app] .matrix-size {max-width:560px;margin:auto;gap:min(2cqw,12px);}
+#device[data-layout=app] .dimension {padding:5px;border-radius:12px;}
+#device[data-layout=app] .dimension button {height:min(10cqw,42px);width:min(14cqw,64px);}
+#device[data-layout=app] #toast {padding:10px 16px;border-radius:12px;bottom:56px;}
+#device[data-layout=app] #display:has(.editor) #toast {top:calc(var(--bar) + 6px);bottom:auto;}
+
+/* Rows flex within a fixed deck. Switching tabs never moves the display. */
+#app-keyboard {
+  height:min(46cqh,390px); width:100%; min-height:0;
+  background:#eceef8; border-top:1px solid #dfe2f1; color:var(--ink);
+  display:grid; grid-template-rows:clamp(35px,6.1cqh,54px) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr); justify-items:center;
+  container:app-keys / inline-size;
+}
+#app-keyboard button {touch-action:manipulation;min-width:0;min-height:0;line-height:1;}
+.app-toolbar,.app-keys {
+  --gap:clamp(4px,1.45cqw,9px);width:min(100%,860px);padding-inline:clamp(5px,2cqw,14px);
+}
+.app-toolbar,.app-tabs,.app-fold,.app-tab,.app-key {display:flex;align-items:center;}
+.app-toolbar {justify-content:space-between;width:100%;}
+.app-tabs {gap:clamp(3px,1cqw,10px);height:100%;margin-left:max(0px,50% - 416px);}
+.app-tab,.app-fold {justify-content:center;border-radius:99px;color:#58627c;font-weight:600;}
+.app-tab {height:78%;padding-inline:clamp(9px,3.45cqw,24px);font-size:clamp(12px,3.6cqw,16px);}
+.app-tab[aria-pressed=true] {background:#dbd7ff;color:#493ab8;}
+.app-fold {height:100%;width:44px;font-size:17px;}
+#device[data-folded] #app-keyboard {height:clamp(31px,5cqh,41px);grid-template-rows:1fr;}
+#device[data-folded] .app-toolbar {width:100%;justify-content:flex-end;}
+.app-keys {
+  display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);
+  gap:var(--gap);padding-bottom:clamp(6px,2cqw,14px);min-height:0;
+}
+.app-row {display:flex;gap:var(--gap);min-height:0;}
+.app-key {
+  flex:1 1 0;justify-content:center;border-radius:clamp(7px,2.7cqw,14px);
+  color:#242b42;background:white;font-weight:500;font-size:clamp(17px,5.2cqw,24px);
+  white-space:nowrap;--slot-color:var(--violet);
+}
+.app-key .icon {width:1.3em;height:1.3em;}
+.app-key .template-icon {width:84%;height:80%;max-height:38px;}
+.app-key.function,.app-keys[data-group=tools] .app-key {font-size:clamp(13px,4cqw,18px);}
+.app-keys[data-group=tools] .app-key.control {font-size:clamp(11px,3.4cqw,16px);}
+.app-key.function {color:#454465;background:#f8f8ff;}
+.app-key.operator {color:#4737bd;background:#e2dfff;font-size:clamp(19px,5.7cqw,26px);}
+.app-key.control {color:#425677;background:#dfe5f4;font-size:clamp(14px,3.9cqw,19px);}
+.app-key.erase {color:#ab3343;background:#ffe0e3;font-size:clamp(14px,4cqw,19px);}
+.app-key.primary,.app-key[aria-pressed=true] {background:var(--primary);color:white;font-size:clamp(14px,4.1cqw,19px);font-weight:600;}
+#device:not([data-wide-keys]) .app-keys[data-group=basic] .primary {flex-grow:2;flex-basis:var(--gap);}
+.app-keys[data-group=templates] {grid-template-columns:repeat(var(--cols),minmax(0,1fr));}
+.app-template {flex-direction:column;gap:4px;overflow:hidden;}
+.app-template .template-icon {width:92%;height:55%;max-height:44px;}
+.app-template span {font-size:clamp(10px,2.7cqw,14px);font-weight:500;color:#55627c;}
+.app-keys[data-group=letters] {--gap:clamp(3px,1cqw,7px);}
+.app-keys[data-group=letters] .app-key {font-size:clamp(15px,4.8cqw,21px);border-radius:clamp(6px,1.9cqw,11px);}
+.app-keys[data-group=letters] .app-row:nth-child(3) {padding-inline:5%;}
+.app-keys[data-group=letters] .app-key[data-command="txt: "] {flex-grow:2.7;}
+.app-keys[data-group=letters] .primary {flex-grow:1.7;font-size:15px;}
+.app-keys[data-group=letters] .app-key[data-command=case] {flex-grow:1.3;}
+.app-keys[data-group=letters] .app-key[data-command="txt:x"] {color:#242b42;background:white;}
+@media (hover:hover) {
+  #app-keyboard button:enabled:hover {box-shadow:inset 0 0 0 1.5px #9d95ed;}
+}
+#app-keyboard button:enabled:active {background:#d1cdff;color:#3526a6;}
+@container app-keys (width < 360px) {
+  .app-template span {font-size:10px;}
+  .app-template .template-icon {height:52%;}
+  .app-key.function,.app-keys[data-group=tools] .app-key {font-size:12px;}
+  .app-tab {padding-inline:2.5cqw;}
+  .app-keys[data-group=letters] .app-key {font-size:clamp(12px,4.6cqw,16px);}
+}
+@container screen (height < 270px) {
+  #device[data-layout=app] .tiles {height:40cqh;}
+  #device[data-layout=app] .home-description {margin:8px 0 auto;}
+  #device[data-layout=app] .guide-steps {display:none;}
+  #device[data-layout=app] .guide-view {gap:4px;}
+  #device[data-layout=app] .guide-view .editor {max-height:30cqh;}
+}
+@container screen (height < 210px) {
+  #device[data-layout=app] .home-description {display:none;}
+  #device[data-layout=app] .tiles {margin:auto;}
+  #device[data-layout=app] .tile .art {width:min(15cqw,16cqh);}
+  #device[data-layout=app] .guide-info {display:none;}
+  #device[data-layout=app] .quick-tasks {gap:4px;}
+  #device[data-layout=app] .plot-examples {padding:0;}
+}
+#device[data-wide-keys]:not([data-folded]) #app-keyboard {height:min(46cqh,292px);}
+#device:not([data-folded]) #app-keyboard:is([data-context=menu],[data-context=plot]) {
+  height:clamp(40px,8cqh,68px);grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 42px;
+  align-items:stretch; padding:5px 0;
+}
+#device:not([data-folded]) #app-keyboard[data-context=shortcuts] {
+  height:clamp(78px,27cqh,188px);grid-template-rows:minmax(0,1fr);grid-template-columns:1fr 38px;
+  justify-items:center;padding:5px 0;
+}
+#app-keyboard[data-context=shortcuts] .app-keys {gap:4px;padding-inline:5px;}
+#app-keyboard[data-context=shortcuts] .app-row {gap:3px;}
+#device:not([data-folded]) #app-keyboard:not([data-context=edit]) .app-toolbar {order:2;justify-content:center;padding:0;}
+#app-keyboard:not([data-context=edit]) .app-keys {padding-bottom:0;}
+#app-keyboard:not([data-context=edit]) .app-key {font-size:clamp(10px,3.4cqw,16px);}
+#app-keyboard:not([data-context=edit]) .app-key.primary {font-size:clamp(9px,3cqw,15px);}
+#app-keyboard:not([data-context=edit]) .app-row {gap:min(1cqw,6px);}
+#device[data-wide-keys] .app-template {flex-direction:row;}
+#device[data-wide-keys] .app-template .template-icon {width:38%;height:85%;}
+#device[data-wide-keys] .app-template span {font-size:clamp(10px,1.55cqw,14px);}
+@container app (height < 560px) {
+  #app-keyboard {grid-template-rows:clamp(28px,8cqh,38px) minmax(0,1fr);}
+  .app-keys {--gap:clamp(2px,1cqh,5px);padding-bottom:var(--gap);}
+  .app-tab {font-size:13px;}
+  .app-key,.app-keys[data-group=letters] .app-key {font-size:clamp(13px,5cqh,20px);border-radius:7px;}
+  .app-keys[data-group=tools] .app-key,.app-key.function,.app-key.erase,.app-key.primary,
+  .app-keys[data-group=tools] .app-key.control {font-size:clamp(10px,4cqh,16px);}
+  .app-key.operator {font-size:clamp(15px,5.5cqh,22px);}
+  .app-template .template-icon {height:56%;}
+  #device[data-layout=app] #display {--bar:30px;--font:13px;--small:11px;--app-gap:4px;--formula-size:18px;}
+  #device[data-layout=app] #softkeys {padding:3px 6px;}
+  #device[data-layout=app] .soft {height:26px;font-size:12px;}
+  #device[data-layout=app] #status h1 {font-size:14px;}
+  #device[data-layout=app] .submit {height:30px;}
+  #device[data-layout=app] .input-panel .editor {padding-block:.28em;}
+  #device[data-layout=app] .tile {font-size:13px;gap:4px;}
+  #device[data-layout=app] .tiles {gap:8px;}
+  #device[data-layout=app] .dimension button {height:26px;}
+  #device[data-layout=app] .dimension {padding:2px;}
+  #device[data-layout=app] .matrix-size {gap:4px;}
+  #device[data-layout=app] .list-item {min-height:30px;padding:5px 10px;}
+}
+@container app (height < 400px) {
+  .app-template span {display:none;}
+  .app-template .template-icon {height:82%;}
+  #device[data-wide-keys] .app-template .template-icon {width:85%;}
+  #device[data-layout=app] .tile .shortcut {display:none;}
+  #device[data-layout=app] .plot-examples {display:none;}
+  #device[data-layout=app] .curve-tabs button {padding:4px 7px;}
+  #device[data-layout=app] .guide-head {font-size:12px;}
+  #device[data-layout=app] .input-panel .editor {max-height:32cqh;}
+}
+@container app (height < 340px) and (width < 540px) {
+  #app-keyboard {grid-template-rows:24px minmax(0,1fr);}
+  .app-tab {font-size:11px;}
+  .app-fold {font-size:14px;}
+  .app-keys {--gap:2px;}
+  .app-key,.app-key.operator,.app-key.control {font-size:12px;}
+  #device[data-layout=app] .soft {font-size:10px;}
+}
+@container app-keys (width < 320px) {
+  .app-template span {display:none;}
+  .app-template .template-icon {height:80%;}
+  .app-keys[data-group=tools] .app-key.control {font-size:10px;}
+  .app-tabs {gap:2px;}
+  .app-tab {font-size:11px;}
+}
+@container app-keys (width < 540px) {
+  #device[data-wide-keys] .app-keys[data-group=tools] .app-key.control {font-size:10px;}
+  #device[data-wide-keys] .app-keys[data-group=tools] .app-key {font-size:10px;}
+}
